@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Two-way communication test</h2>
+<input id="msg" placeholder="Type message...">
+<button onclick="sendMessage()">Send</button>
+
+<div id="log"></div>
+
+<script>
+let ws = new WebSocket("ws://" + location.host);
+
+ws.onmessage = (e) => {
+    document.getElementById("log").innerHTML += "<p><b>Laptop:</b> " + e.data + "</p>";
+};
+
+function sendMessage() {
+    let text = document.getElementById("msg").value;
+    ws.send(text);
+}
+</script>
+</body>
+</html>

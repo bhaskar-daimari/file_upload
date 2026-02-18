@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Files</title>
+<style>
+body { font-family: sans-serif; padding: 20px; }
+a { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h2>Files on Laptop</h2>
+<div id="list">Loading...</div>
+
+<script>
+fetch("/files")
+  .then(res => res.json())
+  .then(files => {
+      document.getElementById("list").innerHTML = 
+          files.map(f => `<a href="/download/${f}" download>${f}</a>`).join("");
+  });
+</script>
+
+</body>
+</html>
